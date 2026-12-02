@@ -1,39 +1,30 @@
 ---
 name: codebase-memory
-description: Use Codebase Memory for project code exploration, architecture, symbols, callers, dependencies and change impact. Check CLI availability, ask before installing if missing, and always use this workflow when installed.
+description: Use Codebase Memory for project code exploration, architecture, symbols, callers, dependencies and change impact. Use the connected MCP or install the official CLI if missing.
 license: MIT
 ---
 
 # Codebase Memory
 
-Tracked source and configuration are authoritative. This project requires this
-workflow for codebase inspection when the CLI is installed; it is not optional.
-Apply it before choosing what code to read or change. Pure prose or non-code tasks
-do not require an unrelated graph query.
+Use this workflow for structural codebase inspection before choosing which code
+to read or change. Tracked source and configuration are authoritative. Pure prose
+and non-code tasks do not require a graph query.
 
-## Availability and installation consent
+## Setup
 
-1. At the start of project work, check for `codebase-memory-mcp` on PATH or at an
-   explicitly configured executable path. Read `--version` and `--help` to establish
-   the interface. Do not assume a personal path, machine-specific project name,
-   pre-existing index or a particular CLI version.
-2. If absent, ask whether the user wants to install Codebase Memory to enable this
-   skill. Explain that it is an external CLI, separate from Astro/npm dependencies,
-   and that the chosen installer may change agent configuration. Wait for an answer
-   before installing; silence is not consent. Continue independent authorized work.
-3. If approved, consult the [official installation instructions](https://github.com/DeusData/codebase-memory-mcp#quick-start),
-   identify the OS/architecture and intended install/client configuration scope,
-   and use the supported method. Do not guess an npm package, install globals
-   silently, configure every agent client or execute an unreviewed downloaded
-   script. Verify the executable and return to this workflow.
-4. If declined, do not repeatedly ask within the same project context. Continue
-   targeted source inspection and state the graph coverage limit. Copying this
-   skill or extracting its ZIP never installs or authorizes the CLI.
-5. Installed but blocked/broken is not absent. Report the actual permission/runtime
-   problem; do not reinstall, relax cache permissions, delete indexes or modify
-   machine configuration as an automatic repair.
+1. Use a connected Codebase Memory MCP server if available. Otherwise check for
+   `codebase-memory-mcp` on PATH or at the configured executable path.
+2. If neither is available, install the CLI using the
+   [official instructions](https://github.com/DeusData/codebase-memory-mcp#quick-start)
+   for the current OS and architecture. Follow upstream release verification and
+   any environment approval requirements. Use its CLI directly or configure only
+   the agent client in use.
+3. Verify the installed version and CLI usage with `codebase-memory-mcp --version`
+   and `codebase-memory-mcp --help`. If setup or access is blocked, report the
+   specific blocker and continue with targeted source inspection. Keep existing
+   indexes and client settings when diagnosing an installed tool.
 
-## Mandatory graph-first workflow when installed
+## Graph-first workflow
 
 Use this skill on every task involving codebase exploration or analysis. Do not
 silently replace it with an rg-only workflow because the repository is familiar.
