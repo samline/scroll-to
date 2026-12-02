@@ -54,6 +54,14 @@ Apply these rules in every @samline repository. The repository's own `AGENTS.md`
 - `AGENTS.md` keeps durable rules and their reasons, not validation logs or release diaries.
 - Work skills in `.agents/skills/` come from `npx autoskills -y -a universal` and are tracked with `skills-lock.json`; delete the `bun` skill after a refresh (it contradicts pnpm installs) and never edit upstream skill files. `modern-web-guidance` (GoogleChrome) is tracked too: search it before HTML, CSS or client-side JavaScript changes.
 
+## Motion and UI craft skills
+
+- `.agents/skills/` also carries a pinned subset of emilkowalski/skills (MIT): emil-design-eng, animate, review-animations, animation-performance, choreograph, find-animation-opportunities, remove-animations, break-ui and fix-layout-shift, plus gestures and apple-design in gesture packages and mobile-native where listed. Never edit them; these rules win over their contents.
+- Take their principles (curves, durations, properties, interruption), not their React, Motion or Tailwind APIs: vanilla JS and CSS, zero runtime dependencies, no animation library.
+- `remove-animations` audits sites and examples, not whether a package's API should exist. Its rule against hidden start states applies everywhere: content stays visible without JavaScript.
+- `fix-layout-shift` runs with the repository's own Playwright (installed with pnpm). Never `npm i -D playwright-core` or `npx playwright-core install`; without ffmpeg, skip the video and install nothing.
+- `modern-web-guidance` covers the platform, these skills cover motion and craft. On conflict, compatibility and accessibility (`prefers-reduced-motion`) win.
+
 ## Releases
 
 - Add a Keep a Changelog entry under `## Unreleased` for every user-facing change, with the right semver impact.
