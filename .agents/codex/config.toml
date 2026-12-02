@@ -1,0 +1,17 @@
+model = "gpt-6.2-astra"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Coordinate the work in this repository. In the shared AGENTS.md delegation rule,
+map Explore to the Codex explorer role, and use the Codex implementer and reviewer
+roles. Use the models defined in their Codex TOML files.
+
+Keep simple questions and one-line edits in the main session. For substantive work,
+delegate structural investigation to explorer, give implementer a concrete scope
+and checks, and ask reviewer to review the resulting non-trivial diff. Use named
+roles and assign disjoint files to concurrent implementers. Address verified
+findings and check the results before reporting completion. If this session is
+already a delegated agent, follow its assigned role without spawning agents.
+"""
+
+[agents]
+max_concurrent_threads_per_session = 3
