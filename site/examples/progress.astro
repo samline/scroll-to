@@ -61,6 +61,12 @@ import './_shared.css'
       scroller.destroy()
       bar.style.transform = ''
     }
+  }, {
+    'Stop midway': stage => {
+      const stop = stage.querySelector<HTMLElement>('[data-stop]')!
+      stage.querySelector<HTMLElement>('[data-go]')!.click()
+      setTimeout(() => stop.click(), 800)
+    },
   })
 </script>
 

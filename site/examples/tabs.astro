@@ -14,15 +14,26 @@ import './_shared.css'
 
 <script>
   import { scrollTo } from '@samline/scroll-to'
+  import { preview } from '../../shared/lib/preview'
 
-  const tabs = document.querySelector<HTMLElement>('[data-preview="tabs"]')!
-  tabs.addEventListener('click', event => {
-    const tab = (event.target as Element).closest('[role="tab"]')
-    if (!tab) return
-    tabs.querySelector('[aria-selected="true"]')?.setAttribute('aria-selected', 'false')
-    tab.setAttribute('aria-selected', 'true')
-    void scrollTo(tab, { container: tabs, inline: 'center', block: 'nearest' })
-  })
+  preview(
+    'tabs',
+    stage => {
+      const tabs = stage.querySelector<HTMLElement>('[data-preview="tabs"]')!
+      const select = (event: Event) => {
+        const tab = (event.target as Element).closest('[role="tab"]')
+        if (!tab) return
+        tabs.querySelector('[aria-selected="true"]')?.setAttribute('aria-selected', 'false')
+        tab.setAttribute('aria-selected', 'true')
+        void scrollTo(tab, { container: tabs, inline: 'center', block: 'nearest' })
+      }
+      tabs.addEventListener('click', select)
+      return () => tabs.removeEventListener('click', select)
+    },
+    {
+      'Last topic': stage => stage.querySelector<HTMLElement>('[role="tab"]:last-child')!.click(),
+    }
+  )
 </script>
 
 <style>

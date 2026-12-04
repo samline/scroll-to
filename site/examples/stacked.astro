@@ -48,6 +48,11 @@ const parts = ['Plans', 'FAQ', 'Contact']
       hash: false,
       initialHash: false,
     })
+  }, {
+    'Notice hidden': stage => {
+      stage.querySelector<HTMLElement>('[data-toggle]')!.click()
+      stage.querySelector<HTMLElement>('a[href$="-contact"]')!.click()
+    },
   })
 </script>
 

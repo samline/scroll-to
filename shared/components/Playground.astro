@@ -4,6 +4,7 @@ import DemoStudio from './DemoStudio.astro'
 import DemoPanel from './DemoPanel.astro'
 import DemoFooter from './DemoFooter.astro'
 import Button from './Button.astro'
+import TryBar from './TryBar.astro'
 import Field from './Field.astro'
 import Select from './Select.astro'
 import Disclosure from './Disclosure.astro'
@@ -82,8 +83,7 @@ const Frame = framed ? DemoStudio : 'div'
         </div>
       </DemoPanel>
       <DemoFooter note={item.hint}>
-        <div class:list={['samples']}>
-          <span class:list={['samples-label']}>{t.samplesLabel}</span>
+        <TryBar>
           {item.samples.map(sample => (
             <Button
               variant="secondary"
@@ -94,10 +94,7 @@ const Frame = framed ? DemoStudio : 'div'
               {sample.label}
             </Button>
           ))}
-          <Button variant="secondary" data-reset disabled>
-            {t.reset}
-          </Button>
-        </div>
+        </TryBar>
       </DemoFooter>
       <noscript>
         <p class:list={['noscript']}>{t.noscript}</p>
@@ -234,18 +231,6 @@ const Frame = framed ? DemoStudio : 'div'
     font-size: 0.95rem;
     color: var(--color-text);
     overflow-wrap: anywhere;
-  }
-  .samples {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-  .samples-label {
-    font: 0.62rem/1.6 var(--font-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-right: 0.25rem;
   }
   .noscript {
     padding: 1rem 1.5rem;

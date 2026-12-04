@@ -56,6 +56,9 @@ import './_shared.css'
       panel.removeEventListener('beforematch', onMatch)
       status.value = ''
     }
+  }, {
+    'Closed answer': stage => stage.querySelector<HTMLElement>('a[href="#scroll-to-faq-refunds"]')!.click(),
+    'Hidden panel': stage => stage.querySelector<HTMLElement>('a[href="#scroll-to-faq-warranty"]')!.click(),
   })
 </script>
 

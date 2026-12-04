@@ -55,6 +55,12 @@ import './_shared.css'
       strip.scrollLeft = 0
       box.scrollTop = 0
     }
+  }, {
+    'Card 11': stage => stage.querySelector<HTMLElement>('a[href="#scroll-to-card-11"]')!.click(),
+    'Right to left': stage => {
+      stage.querySelector<HTMLElement>('[data-direction]')!.click()
+      stage.querySelector<HTMLElement>('a[href="#scroll-to-card-7"]')!.click()
+    },
   })
 </script>
 

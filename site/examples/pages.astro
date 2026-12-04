@@ -51,6 +51,11 @@ const easings = [
     root.querySelector('[data-next]')!.addEventListener('click', () => page('+'))
 
     return () => cancelScroll(strip)
+  }, {
+    'Ease out back': stage => {
+      stage.querySelector<HTMLSelectElement>('[data-easing]')!.value = 'ease-out-back'
+      stage.querySelector<HTMLElement>('[data-next]')!.click()
+    },
   })
 </script>
 

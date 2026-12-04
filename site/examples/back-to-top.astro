@@ -35,6 +35,15 @@ import './_shared.css'
       controller.destroy()
       box.scrollTop = 0
     }
+  }, {
+    Halfway: stage => {
+      const box = stage.querySelector<HTMLElement>('[data-preview="back-to-top"]')!
+      box.scrollTop = (box.scrollHeight - box.clientHeight) / 2
+    },
+    'Last page': stage => {
+      const box = stage.querySelector<HTMLElement>('[data-preview="back-to-top"]')!
+      box.scrollTop = box.scrollHeight
+    },
   })
 </script>
 

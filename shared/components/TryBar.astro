@@ -1,0 +1,66 @@
+---
+// The strip under every example: ready-made things to try, then Reset.
+// When and how to use it: .agents/custom-previews.md, "Try it bar".
+import type { HTMLAttributes } from 'astro/types'
+import Button from './Button.astro'
+import Icon from './Icon.astro'
+import demo from '../i18n/translations/en/demo'
+interface Props extends HTMLAttributes<'div'> {
+  /** Attributes of the Reset button, so the example's script finds it. */
+  reset?: Record<string, string | boolean>
+}
+const {
+  reset = { 'data-reset': true, disabled: true },
+  class: className,
+  ...attributes
+} = Astro.props
+---
+
+<div {...attributes} class:list={['try-bar', className]}>
+  <span class:list={['label']}>{demo.samplesLabel}</span>
+  <slot />
+  <Button variant="secondary" {...reset}>
+    <Icon name="reset" size="1em" weight={2} />
+    {demo.reset}
+  </Button>
+</div>
+
+<style>
+  .try-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  .try-bar[hidden] {
+    display: none;
+  }
+  .label {
+    font: 0.62rem/1.6 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-right: 0.25rem;
+  }
+  /* Home puts the whole demo inside the panel: the bar is still its own strip. */
+  :global(.studio-panel) .try-bar {
+    justify-self: stretch;
+    margin: 0.5rem -1.5rem -1rem;
+    padding: 1rem 1.5rem;
+    background: var(--palette-studio-surface);
+  }
+  @media (width < 48rem) {
+    :global(.studio-panel) .try-bar {
+      margin: 0.5rem -1.125rem -0.875rem;
+      padding: 1rem 1.125rem;
+    }
+  }
+  @media (width < 30rem) {
+    .label {
+      flex-basis: 100%;
+    }
+  }
+  /* Only Reset follows: there is nothing to try. */
+  .label:nth-last-child(2) {
+    display: none;
+  }
+</style>

@@ -35,5 +35,10 @@ import './_shared.css'
       hash: false,
       initialHash: false,
     })
+  }, {
+    'Quick presses': stage => {
+      const next = stage.querySelector<HTMLElement>('[data-scroll-to="next"]')!
+      for (let i = 0; i < 3; i++) next.click()
+    },
   })
 </script>

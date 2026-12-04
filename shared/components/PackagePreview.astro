@@ -5,8 +5,7 @@ import DemoStudio from './DemoStudio.astro'
 import DemoPanel from './DemoPanel.astro'
 import PackageCode from './PackageCode.astro'
 import Disclosure from './Disclosure.astro'
-import Button from './Button.astro'
-import Icon from './Icon.astro'
+import TryBar from './TryBar.astro'
 import demo from '../i18n/translations/en/demo'
 import { previewFor, type PackageExample } from '../lib/package-examples'
 interface Props {
@@ -24,14 +23,9 @@ const Preview = previewFor(example.id) as any
       <div class:list={['stage']} data-preview-stage>
         <Preview />
       </div>
-      {/* Shown by shared/lib/preview.ts once the preview registers a setup. */}
-      <div class:list={['actions']} data-preview-actions hidden>
-        <Button variant="secondary" data-preview-reset>
-          <Icon name="reset" size="1em" weight={2} />
-          {demo.reset}
-        </Button>
-      </div>
     </DemoPanel>
+    {/* Shown by shared/lib/preview.ts once the preview registers a setup. */}
+    <TryBar class="actions" data-preview-actions hidden reset={{ 'data-preview-reset': true }} />
   </DemoStudio>
   {showCode && (
     <Disclosure class:list={['code-disclosure']}>
@@ -60,13 +54,13 @@ const Preview = previewFor(example.id) as any
   .stage {
     min-width: 0;
   }
-  .actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: var(--space-md);
+  .package-preview :global(.actions) {
+    padding: 1rem 1.5rem;
   }
-  .actions[hidden] {
-    display: none;
+  @media (width < 48rem) {
+    .package-preview :global(.actions) {
+      padding: 1rem 1.125rem;
+    }
   }
   .code-disclosure {
     padding-block: var(--space-xs);

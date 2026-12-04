@@ -190,7 +190,7 @@ export default {
   previewTagline: 'Live preview',
   tabs: homePresets.map(id => ({ id, label: scenarios[id].tab })),
   empty: '—',
-  samplesLabel: 'Try a value',
+  samplesLabel: 'Try it',
   reset: 'Reset',
   noscript:
     'Enable JavaScript to update the preview as you type. The example source files remain readable below.',
