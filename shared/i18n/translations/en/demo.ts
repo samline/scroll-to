@@ -52,7 +52,7 @@ export const scenarios = {
     tab: 'Slug',
     title: 'Turn an article title into a URL slug',
     description:
-      'Accents, punctuation and repeated spaces collapse into one readable path segment as you type.',
+      'Type in Article title: accents, punctuation and repeated spaces collapse into one readable path segment.',
     hint: 'Neutral template scenario: plain JavaScript with no dependency. Replace it with a real package task.',
     behavior: 'slug',
     field: {
@@ -87,7 +87,7 @@ export const scenarios = {
     tab: 'Character limit',
     title: 'Count a message against a character limit',
     description:
-      'The counter reports used and remaining characters, and says clearly when the text is over the limit.',
+      'Type in Message and choose a Limit: the counter reports used and remaining characters, and says clearly when the text is over it.',
     hint: 'Neutral template scenario: emoji count as one character because the count uses code points.',
     behavior: 'limit',
     field: {
@@ -123,7 +123,7 @@ export const scenarios = {
     tab: 'Text case',
     title: 'Change the case of a heading',
     description:
-      'Switch between sentence, title, upper and lower case without retyping the original text.',
+      'Type in Heading and choose a Case: sentence, title, upper or lower, without retyping the original text.',
     hint: 'Neutral template scenario: the original field value is never modified; only the result changes.',
     behavior: 'textCase',
     field: {

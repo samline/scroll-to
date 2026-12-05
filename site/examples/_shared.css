@@ -16,15 +16,23 @@
   top: 0;
   z-index: 1;
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
   align-items: center;
-  padding: 0.75rem 1rem;
+  padding: 0.25rem 0.5rem;
   background: var(--color-bg);
   border-bottom: 0.0625rem solid var(--color-border);
   font-size: 0.875rem;
 }
 .scroll-to-example .bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
   color: var(--color-text-subtle);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  /* The bar sticks inside its box: the site's header margin would scroll the page past it. */
+  scroll-margin-top: 0;
 }
 .scroll-to-example section,
 .scroll-to-example article {

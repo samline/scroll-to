@@ -93,6 +93,17 @@ const { variant = 'plain', indicator = 'chevron', class: className, ...attribute
       color: var(--color-accent);
     }
   }
+  @media (pointer: coarse) {
+    summary {
+      min-height: 2.75rem;
+    }
+  }
+  @media (forced-colors: active) {
+    .plus::before,
+    .plus::after {
+      background: CanvasText;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     summary,
     .indicator {

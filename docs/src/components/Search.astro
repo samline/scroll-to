@@ -53,6 +53,10 @@ const id = `docs-search-${crypto.randomUUID()}`
           inputmode="search"
           placeholder={s.placeholder}
           autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="search"
           aria-controls={`${id}-results`}
           aria-describedby={`${id}-hint`}
         />

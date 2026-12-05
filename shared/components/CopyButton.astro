@@ -19,6 +19,7 @@ const t = getI18n(Astro).controls.copy
   data-copied-label={t.copiedLabel}
   data-success={t.success}
   data-fallback={t.fallback}
+  data-selected-label={t.selectedLabel}
   data-variant={variant}
 >
   <button type="button" aria-label={ariaLabel} inert>
@@ -47,6 +48,11 @@ const t = getI18n(Astro).controls.copy
     if (!button || !label || !status) return
     label.textContent = element.dataset.label ?? ''
     button.inert = false
+    const resetLabel = () => {
+      feedbackTimer = setTimeout(() => {
+        label.textContent = element.dataset.label ?? ''
+      }, 2000)
+    }
     button.addEventListener(
       'click',
       async () => {
@@ -59,9 +65,7 @@ const t = getI18n(Astro).controls.copy
           if (signal.aborted) return
           label.textContent = element.dataset.copiedLabel ?? ''
           status.textContent = element.dataset.success ?? ''
-          feedbackTimer = setTimeout(() => {
-            if (!signal.aborted) label.textContent = element.dataset.label ?? ''
-          }, 2000)
+          resetLabel()
         } catch {
           if (signal.aborted) return
           if (!code) return
@@ -70,7 +74,9 @@ const t = getI18n(Astro).controls.copy
           const selection = window.getSelection()
           selection?.removeAllRanges()
           selection?.addRange(range)
+          label.textContent = element.dataset.selectedLabel ?? ''
           status.textContent = element.dataset.fallback ?? ''
+          resetLabel()
         }
       },
       { signal }
@@ -88,6 +94,7 @@ const t = getI18n(Astro).controls.copy
     flex-shrink: 0;
   }
   button {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -106,7 +113,8 @@ const t = getI18n(Astro).controls.copy
     transition:
       color var(--duration-ui) var(--ease-ui),
       background-color var(--duration-ui) var(--ease-ui),
-      border-color var(--duration-ui) var(--ease-ui);
+      border-color var(--duration-ui) var(--ease-ui),
+      scale var(--duration-ui) var(--ease-ui);
   }
   button[inert] {
     visibility: hidden;
@@ -127,6 +135,19 @@ const t = getI18n(Astro).controls.copy
     border-color: transparent;
     border-radius: 0.375rem;
     padding-inline: 0.625rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button:active {
+      scale: 0.97;
+    }
+  }
+  /* A finger needs 2.75rem; a smaller control keeps its look and grows its hit area. */
+  @media (pointer: coarse) {
+    button::after {
+      content: '';
+      position: absolute;
+      inset: min(0rem, (100% - 2.75rem) / 2);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     button {

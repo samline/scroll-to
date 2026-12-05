@@ -39,6 +39,9 @@ const controls = `
     border-color: var(--palette-border-hover);
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  [data-drawer-close]:active { scale: 0.97; }
+}
 @media (prefers-reduced-motion: reduce) {
   [data-drawer], [data-drawer-overlay] {
     animation: none !important;

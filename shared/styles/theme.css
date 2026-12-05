@@ -227,4 +227,6 @@
   --color-accent-soft: var(--theme-accent-soft);
   --color-accent-glow: var(--theme-accent-glow);
   --color-danger: var(--theme-danger);
+  /* A field is recognized by its border: at least 3:1 in both themes. */
+  --color-field-border: color-mix(in srgb, var(--theme-text-subtle) 80%, var(--theme-surface));
 }

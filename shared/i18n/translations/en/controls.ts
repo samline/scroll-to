@@ -15,6 +15,7 @@ export default {
     label: 'Copy',
     ariaLabel: 'Copy npm install command',
     copiedLabel: 'Copied!',
+    selectedLabel: 'Selected',
     success: 'Copied to clipboard.',
     fallback: 'Code selected. Press Control+C or Command+C to copy.',
   },

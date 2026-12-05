@@ -33,6 +33,7 @@ const variants = { primary: 'btn-primary', secondary: 'btn-secondary', ghost: 'b
 
 <style>
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -46,7 +47,8 @@ const variants = { primary: 'btn-primary', secondary: 'btn-secondary', ghost: 'b
     transition:
       background-color var(--duration-ui) var(--ease-ui),
       border-color var(--duration-ui) var(--ease-ui),
-      color var(--duration-ui) var(--ease-ui);
+      color var(--duration-ui) var(--ease-ui),
+      scale var(--duration-ui) var(--ease-ui);
     cursor: pointer;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -168,6 +170,19 @@ const variants = { primary: 'btn-primary', secondary: 'btn-secondary', ghost: 'b
   :focus-visible {
     outline: 0.125rem solid var(--color-accent);
     outline-offset: 0.25rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:active {
+      scale: 0.97;
+    }
+  }
+  /* A finger needs 2.75rem; a smaller control keeps its look and grows its hit area. */
+  @media (pointer: coarse) {
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: min(0rem, (100% - 2.75rem) / 2);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .btn {

@@ -59,4 +59,11 @@
   system.addEventListener('change', event => {
     if (!manual) apply(event.matches ? 'dark' : 'light')
   })
+  // The theme chosen in another tab applies here too.
+  window.addEventListener('storage', event => {
+    if (event.key && event.key !== (root.dataset.themeStorage ?? 'package-site-theme')) return
+    const stored = event.newValue
+    manual = stored === 'light' || stored === 'dark'
+    apply(manual ? (stored as 'light' | 'dark') : system.matches ? 'dark' : 'light')
+  })
 </script>

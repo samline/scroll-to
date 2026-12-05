@@ -15,7 +15,7 @@ export default [
     tab: 'Fixed header',
     title: 'Anchors that land below a fixed header',
     description:
-      'Same-page links scroll smoothly and stop below the header, move focus to the section and add a history entry, so Back works. The header height is read live.',
+      'Press Features, Pricing or FAQ in the bar: the section lands just below it. Same-page links scroll smoothly and stop below the header, move focus to the section and add a history entry, so Back works. The header height is read live.',
     files: {
       html: `<header id="header">
   <nav>
@@ -31,6 +31,7 @@ ${sections(['features', 'pricing', 'faq'])}
       css: `body { margin: 0; font-family: system-ui, sans-serif; }
 header { position: fixed; inset: 0 0 auto; z-index: 1; padding: 1rem 1.5rem; background: #fff; border-bottom: 1px solid #ddd; }
 nav { display: flex; gap: 1rem; }
+nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 main { padding: 5rem 1.5rem 50vh; }
 section { min-height: 70vh; border-top: 1px solid #ddd; }
 section:focus { outline: none; }`,
@@ -46,7 +47,7 @@ autoScrollTo({ offset: '#header' })`,
     tab: 'Centered tabs',
     title: 'Keep the selected tab in the middle',
     description:
-      'Inside a horizontal strip, data-scroll-to-container and data-scroll-to-inline="center" scroll only the strip, never the page.',
+      'Press a topic such as Topic 9: the strip scrolls it to the middle and the page stays put. Inside a horizontal strip, data-scroll-to-container and data-scroll-to-inline="center" scroll only the strip, never the page.',
     files: {
       html: `<div class="tabs" id="tabs" role="tablist">
 ${Array.from({ length: 12 }, (_, i) => `  <button type="button" role="tab" id="tab-${i + 1}" aria-selected="${i === 0}">Topic ${i + 1}</button>`).join('\n')}
@@ -82,7 +83,7 @@ tabs.addEventListener('click', event => {
     tab: 'Wait for arrival',
     title: 'Do something once it arrives',
     description:
-      'scrollTo returns a promise: true when it arrives, false when the visitor took over. Here the answer is highlighted only after the scroll ends.',
+      'Press Show the answer to question 4: the answer is highlighted only after the scroll ends. scrollTo returns a promise: true when it arrives, false when the visitor took over.',
     files: {
       html: `<button type="button" id="show">Show the answer to question 4</button>
 <main>
@@ -125,7 +126,7 @@ document.querySelector('#show').addEventListener('click', async () => {
     tab: 'Follow the scroll',
     title: 'Show progress and why it ended',
     description:
-      'createScrollTo shares the duration and the callbacks: onProgress fills the bar, onEnd says why the scroll ended. Stop it with cancel(), take over with the wheel or touch, or let an AbortSignal give up after one second.',
+      'Press Scroll to the end, then Stop (or Give up after 1 s) before it arrives. createScrollTo shares the duration and the callbacks: onProgress fills the bar, onEnd says why the scroll ended. Stop it with cancel(), take over with the wheel or touch, or let an AbortSignal give up after one second.',
     files: {
       html: `<div class="toolbar">
   <button type="button" id="go">Scroll to the end</button>
@@ -199,7 +200,7 @@ document.querySelector('#back').addEventListener('click', () => scroller.to('top
     tab: 'Events and state',
     title: 'React from HTML and CSS',
     description:
-      'While a link scrolls, it and the page carry data-scroll-to-state="scrolling", so CSS can style them. Every scroll ends with a bubbling scroll-to:end event: one listener on the document logs where each one went and why it ended.',
+      'Press Intro, Plans or Contact in the bar and watch the log below the box. While a link scrolls, it and the page carry data-scroll-to-state="scrolling", so CSS can style them. Every scroll ends with a bubbling scroll-to:end event: one listener on the document logs where each one went and why it ended.',
     files: {
       html: `<header id="header">
   <nav>
@@ -215,6 +216,7 @@ ${sections(['intro', 'plans', 'contact'])}
       css: `body { margin: 0; font-family: system-ui, sans-serif; }
 header { position: fixed; inset: 0 0 auto; z-index: 1; display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; background: #fff; border-bottom: 1px solid #ddd; transition: border-color 0.2s; }
 nav { display: flex; gap: 1rem; }
+nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 #log { margin: 0; font-size: 0.875rem; color: #555; }
 main { padding: 5rem 1.5rem 50vh; }
 section { min-height: 80vh; border-top: 1px solid #ddd; }
@@ -253,7 +255,7 @@ document.addEventListener('scroll-to:end', event => {
     tab: 'Stacked bars',
     title: 'Clear a header and the bar stuck below it',
     description:
-      "offset: 'auto' finds every fixed and sticky bar stuck at the top and keeps space for all of them, measured on every frame. Hide the notice bar and the links land higher, with no change to the code.",
+      "Press Plans, FAQ or Contact in the bar, then press Notice bar to hide the notice and press a link again. offset: 'auto' finds every fixed and sticky bar stuck at the top and keeps space for all of them, measured on every frame. Hide the notice bar and the links land higher, with no change to the code.",
     files: {
       html: `<header id="header">
   <nav>
@@ -271,6 +273,7 @@ ${sections(['plans', 'faq', 'contact'])}
       css: `body { margin: 0; font-family: system-ui, sans-serif; }
 header { position: fixed; inset: 0 0 auto; z-index: 2; box-sizing: border-box; height: 3.5rem; display: flex; justify-content: space-between; align-items: center; padding: 0 1.5rem; background: #fff; border-bottom: 1px solid #ddd; }
 nav { display: flex; gap: 1rem; }
+nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 main { padding-top: 3.5rem; padding-bottom: 50vh; }
 .notice { position: sticky; top: 3.5rem; z-index: 1; padding: 0.5rem 1.5rem; background: #fff6c2; }
 section { min-height: 70vh; padding: 0 1.5rem; border-top: 1px solid #ddd; }
@@ -302,7 +305,7 @@ toggle.addEventListener('click', () => {
     tab: 'Page a strip',
     title: 'Page through a strip, with any easing',
     description:
-      "{ left: '+=100%' } moves the strip by its own width, wherever it is. speed keeps the pace steady and maxDuration caps it; pick an easing, including a CSS cubic-bezier() curve.",
+      "Choose an easing in Easing, then press Next or Previous. { left: '+=100%' } moves the strip by its own width, wherever it is. speed keeps the pace steady and maxDuration caps it; pick an easing, including a CSS cubic-bezier() curve.",
     files: {
       html: `<div class="pager">
   <button type="button" id="prev">Previous</button>
@@ -322,6 +325,7 @@ ${Array.from({ length: 12 }, (_, i) => `  <article>Card ${i + 1}</article>`).joi
 </div>`,
       css: `body { font-family: system-ui, sans-serif; }
 .pager { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
+.pager select { min-height: 2.75rem; }
 .strip { display: flex; gap: 1rem; max-width: 40rem; overflow-x: auto; overscroll-behavior-x: contain; padding: 0.5rem; border: 1px solid #ddd; }
 .strip article { flex: 0 0 12rem; height: 8rem; display: grid; place-items: center; border-radius: 0.5rem; background: #f4ede6; }`,
       js: `const strip = document.querySelector('#strip')
@@ -355,7 +359,7 @@ document.querySelector('#next').addEventListener('click', () => page('+'))`,
     tab: 'Next and previous',
     title: 'Step through sections',
     description:
-      'data-scroll-to="next" and "prev" find the next or previous section below the header. Press Next several times quickly: the presses add up. data-scroll-to-focus="false" keeps focus on the button, so the keyboard can keep pressing it.',
+      'Press Next chapter several times quickly, then Previous chapter: the presses add up. data-scroll-to="next" and "prev" find the next or previous section below the header. data-scroll-to-focus="false" keeps focus on the button, so the keyboard can keep pressing it.',
     files: {
       html: `<header id="header">
   <button type="button" data-scroll-to="prev" data-scroll-to-focus="false">Previous chapter</button>
@@ -379,7 +383,7 @@ autoScrollTo({ offset: 'auto', hash: false })`,
     tab: 'Hidden answers',
     title: 'Links that open the answer first',
     description:
-      'The answers sit inside closed <details> and a hidden="until-found" panel. Each link opens what hides its answer, then scrolls and moves focus there, like the browser does for fragment links. The panel gets a beforematch event, so your own state can follow.',
+      'Press How do refunds work? or Is there a warranty?: the answer opens, then the box scrolls to it. The answers sit inside closed <details> and a hidden="until-found" panel. Each link opens what hides its answer, then scrolls and moves focus there, like the browser does for fragment links. The panel gets a beforematch event, so your own state can follow.',
     files: {
       html: `<nav>
   <a href="#refunds">How do refunds work?</a>
@@ -432,7 +436,7 @@ document.querySelector('#warranty-panel').addEventListener('beforematch', () => 
     tab: 'Highlight',
     title: 'Show where the visitor landed',
     description:
-      'Each term link scrolls to its definition and marks it with data-scroll-to-arrived for a moment, so the eye finds it even when it stops in the middle of the screen. While the scroll runs, the link fills from --scroll-to-progress. Both are plain CSS hooks, and reduced motion keeps only the color.',
+      'Press Cache, Latency or Throughput: the box scrolls to the definition and marks it. Each term link scrolls to its definition and marks it with data-scroll-to-arrived for a moment, so the eye finds it even when it stops in the middle of the screen. While the scroll runs, the link fills from --scroll-to-progress. Both are plain CSS hooks, and reduced motion keeps only the color.',
     files: {
       html: `<nav>
   <a href="#cache" data-scroll-to-block="center">Cache</a>
@@ -472,7 +476,7 @@ autoScrollTo({ highlight: 1500, hash: false })`,
     tab: 'Back to top',
     title: 'A back-to-top button with a progress ring',
     description:
-      'The button stays out of the way until the page is scrolled one screen down, then fades in. Its ring fills from --scroll-to-scrolled as you read. Pressing it scrolls to the top and moves focus there, so keyboard users do not stay on a button that hides. Without JavaScript it is a plain link to the top.',
+      'Scroll the long article down one screen, then press Back to top. The button stays out of the way until the page is scrolled one screen down, then fades in. Its ring fills from --scroll-to-scrolled as you read. Pressing it scrolls to the top and moves focus there, so keyboard users do not stay on a button that hides. Without JavaScript it is a plain link to the top.',
     files: {
       html: `<main id="top">
   <h1>A long article</h1>
@@ -509,7 +513,7 @@ backToTop('.back-to-top', { target: '#top' })`,
     tab: 'Nested boxes',
     title: 'A card in a strip, further down the page',
     description:
-      "With container: 'auto', a link scrolls every box around its target, then the page, like scrollIntoView but with the offset, easing and focus. The strip snaps, and its snapping is paused while it moves, so it does not stutter. Switch it to right to left: inline start becomes the right edge.",
+      "Press Card 2, Card 7 or Card 11, then Right to left and press a card again. With container: 'auto', a link scrolls every box around its target, then the page, like scrollIntoView but with the offset, easing and focus. The strip snaps, and its snapping is paused while it moves, so it does not stutter. Switch it to right to left: inline start becomes the right edge.",
     files: {
       html: `<header id="header">
   <a href="#card-2">Card 2</a>
@@ -574,7 +578,7 @@ direction.addEventListener('click', () => {
     tab: 'Guided tour',
     title: 'A tour that plays, pauses and steps',
     description:
-      'scrollSequence walks through a list of stops, staying a moment on each. Play it, pause it or step by hand; the counter is read out politely. Scroll yourself while it plays and it pauses, so the visitor stays in control. Each stop can have its own pause and options.',
+      'Press Play, or step with Next and Previous. scrollSequence walks through a list of stops, staying a moment on each. Play it, pause it or step by hand; the counter is read out politely. Scroll yourself while it plays and it pauses, so the visitor stays in control. Each stop can have its own pause and options.',
     files: {
       html: `<nav class="tour" aria-label="Tour">
   <button type="button" id="prev">Previous</button>

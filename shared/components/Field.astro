@@ -32,7 +32,7 @@ const { label, id, type = 'text', class: className, ...attributes } = Astro.prop
     width: 100%;
     min-height: 3rem;
     padding: 0.75rem 0.875rem;
-    border: 0.0625rem solid var(--color-border);
+    border: 0.0625rem solid var(--color-field-border);
     border-radius: var(--radius-control);
     background: var(--color-bg-soft);
     color: var(--color-text);
@@ -42,8 +42,10 @@ const { label, id, type = 'text', class: className, ...attributes } = Astro.prop
     cursor: text;
     transition: border-color var(--duration-ui) var(--ease-ui);
   }
-  input:hover {
-    border-color: var(--palette-border-hover, var(--color-accent));
+  @media (hover: hover) {
+    input:hover {
+      border-color: var(--color-accent);
+    }
   }
   input::placeholder {
     color: var(--color-text-subtle);

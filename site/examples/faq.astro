@@ -71,7 +71,12 @@ import './_shared.css'
     font-size: 0.875rem;
   }
   .faq-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
   .faq-links output {
     color: var(--color-text-subtle);
@@ -88,9 +93,29 @@ import './_shared.css'
     border-radius: var(--radius-control);
   }
   details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.75rem;
     cursor: pointer;
     font-size: 0.875rem;
     color: var(--color-text-subtle);
+    list-style: none;
+  }
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+  details summary::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border: solid currentColor;
+    border-width: 0 0.125rem 0.125rem 0;
+    rotate: 45deg;
+  }
+  details[open] summary::after {
+    rotate: 225deg;
   }
   details .part-title {
     margin-top: 0.75rem;

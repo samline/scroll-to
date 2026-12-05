@@ -119,6 +119,10 @@ const t = getI18n(Astro)
     padding: 2.5rem 0 0;
     scroll-margin-top: calc(var(--docs-header-height, 4.5rem) + 2.5rem);
   }
+  /* Moving back with the keyboard never leaves the focused control under the header. */
+  main :global(:where(a, button, input, select, textarea, summary, pre)) {
+    scroll-margin-top: calc(var(--docs-header-height, 4.5rem) + 2.5rem);
+  }
   .desktop-toc {
     display: none;
     position: sticky;

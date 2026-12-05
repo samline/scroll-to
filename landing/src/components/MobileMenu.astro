@@ -433,6 +433,21 @@ const instanceId = `mobile-menu-${crypto.randomUUID()}`
       display: none;
     }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-toggle:active {
+      scale: 0.97;
+    }
+  }
+  @media (forced-colors: active) {
+    .menu-content .menu-link[aria-current] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    .menu-content .menu-link[aria-current] * {
+      color: inherit;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .menu-toggle,
     .menu-content a {

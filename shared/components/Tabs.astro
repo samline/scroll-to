@@ -218,6 +218,24 @@ const instanceId = `tabs-${crypto.randomUUID()}`
     outline: 0.125rem solid var(--color-accent);
     outline-offset: 0.25rem;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .tab:active {
+      scale: 0.97;
+    }
+  }
+  @media (pointer: coarse) {
+    .tabs .tab {
+      min-height: 2.75rem;
+    }
+  }
+  /* Forced colors drop the pill, the only mark of the selected tab. */
+  @media (forced-colors: active) {
+    .tabs .tab[aria-selected='true'] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .tabs:focus-within .tab,
     .tabs:hover .tab {

@@ -68,6 +68,18 @@ const {
       background: var(--color-accent-soft);
     }
   }
+  @media (pointer: coarse) {
+    .nav-link:not(.inline) {
+      padding-block: var(--space-sm);
+    }
+  }
+  @media (forced-colors: active) {
+    a[aria-current] {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     a {
       transition: none;
