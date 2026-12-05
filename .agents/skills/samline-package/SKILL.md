@@ -32,6 +32,7 @@ Apply these rules in every @samline repository. The repository's own `AGENTS.md`
 
 - Unit tests in `test/` (Vitest + jsdom), thresholds 90/95/95/95.
 - Browser tests in `tests/e2e/` against `dist/` in Chromium, Firefox and WebKit; copyable site examples run in `tests/e2e/examples.spec.ts`.
+- `@playwright/test` is pinned to the family's exact version in every `package.json`, nested apps included; never a range or another version. Install browsers with the repository's own Playwright (`pnpm exec playwright install <browsers>`) so they match it. The version changes only in the template, then sync.
 - `bun run check` must pass before you say a change is done. Report failures with their output.
 
 ## Docs
