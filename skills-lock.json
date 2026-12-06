@@ -101,6 +101,30 @@
       "skillPath": "skills/review-animations/SKILL.md",
       "computedHash": "50f1de2394b88bb3433eca1e30da6866a4e310963d872a66af20ca77fd77f07d"
     },
+    "samline-debugging": {
+      "source": "samline/skills",
+      "sourceType": "samline",
+      "version": "0.4.1",
+      "computedHash": "496f0097d87f84bc1aa305bf7d64ff6fe8f4e0ef15379a514a4b2a596764cfd5"
+    },
+    "samline-library": {
+      "source": "samline/skills",
+      "sourceType": "samline",
+      "version": "0.4.1",
+      "computedHash": "5aaa9282dfe0ef939cf6ffcb68c3add64e876ff7f855a46590f90aba7edfe87d"
+    },
+    "samline-qa": {
+      "source": "samline/skills",
+      "sourceType": "samline",
+      "version": "0.4.1",
+      "computedHash": "6af0850b69dcd3ab315c6e7d8b73e7164c5d87d1dcd3ab3f33cb351691213434"
+    },
+    "samline-workflow": {
+      "source": "samline/skills",
+      "sourceType": "samline",
+      "version": "0.4.1",
+      "computedHash": "296e15b9b21fbc24ec5767bf014e8339510d29c43b42f50f64f256418e28fa8d"
+    },
     "seo": {
       "source": "addyosmani/web-quality-skills",
       "sourceType": "autoskills-registry",
