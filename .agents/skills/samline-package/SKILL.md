@@ -7,6 +7,8 @@ description: Conventions for creating, changing, testing and releasing any @saml
 
 Apply these rules in every @samline repository. The repository's own `AGENTS.md` adds package-specific memory; when the two disagree, ask the maintainer.
 
+Generic skills from `@samline/skills` (`samline-workflow`, `samline-library`, `samline-qa`, `samline-debugging`) may be installed next to this one. This skill and the `AGENTS.md` family block win over them; a generic skill may only add rules, never relax these.
+
 ## Before changing code
 
 0. Always use the `codebase-memory` skill (`.agents/skills/codebase-memory`) for structural exploration. If `codebase-memory-mcp` is not installed, install it following that skill (official CLI), index the project and use it; read source only for gaps or when the install is blocked.
