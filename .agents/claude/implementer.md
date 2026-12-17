@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Use proactively, without being asked, to implement any change that touches code, tests or docs once the lead has a concrete plan (files, behavior, tests). Not for open-ended design or one-line edits.
+description: Use proactively, without being asked, to implement a sizeable change across several files once the lead has a concrete plan (files, behavior, tests). Not for open-ended design or for edits the lead can finish in a few tool calls.
 model: sonnet
 ---
 

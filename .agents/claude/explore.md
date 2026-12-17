@@ -1,6 +1,6 @@
 ---
 name: Explore
-description: Use proactively, without being asked, for any search or exploration of this repository (files, symbols, callers, conventions) before planning or editing, and whenever more than two or three files must be read. Read-only, fast, never edits.
+description: Use proactively, without being asked, for wide searches or exploration of this repository (files, symbols, callers, conventions) that span many files or an unfamiliar area, before planning or editing. Not for a few targeted reads. Read-only, fast, never edits.
 tools: Read, Grep, Glob, mcp__codebase-memory-mcp__search_graph, mcp__codebase-memory-mcp__trace_path, mcp__codebase-memory-mcp__get_code_snippet, mcp__codebase-memory-mcp__get_architecture, mcp__codebase-memory-mcp__search_code, mcp__codebase-memory-mcp__index_status, mcp__codebase-memory-mcp__index_repository, mcp__codebase-memory-mcp__check_index_coverage
 model: haiku
 ---
