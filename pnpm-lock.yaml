@@ -219,8 +219,8 @@ importers:
         specifier: ^3.7.4
         version: 3.7.5
       '@samline/drawer':
-        specifier: 6.1.0
-        version: 6.1.0
+        specifier: 6.1.3
+        version: 6.1.3
       '@tailwindcss/vite':
         specifier: 4.3.0
         version: 4.3.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -256,8 +256,8 @@ importers:
         specifier: ^2.6.2
         version: 2.6.2
       '@samline/drawer':
-        specifier: 6.1.0
-        version: 6.1.0
+        specifier: 6.1.3
+        version: 6.1.3
       '@tailwindcss/vite':
         specifier: 4.3.0
         version: 4.3.0(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1406,8 +1406,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@samline/drawer@6.1.0':
-    resolution: {integrity: sha512-qxeuEaMGfVjLrvDtFtCCEocGdvE8UsUsDiWvg71c1BFXe+MnCuxxglt2SYodaJnt5ixNFzx9uJxEY5lbAQlLiA==}
+  '@samline/drawer@6.1.3':
+    resolution: {integrity: sha512-7NVyi6qznv6wrnjo683gmjJEVUMeJdHHEvPpozUJuqGqdMWyEeNRduMZVvoVYUnC8JiOYogZDvBPXx6qIJDZww==}
     engines: {node: '>=20'}
 
   '@samline/internal@1.1.0':
@@ -4329,7 +4329,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.68.3':
     optional: true
 
-  '@samline/drawer@6.1.0': {}
+  '@samline/drawer@6.1.3': {}
 
   '@samline/internal@1.1.0': {}
 
