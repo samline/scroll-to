@@ -96,7 +96,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@samline/internal": "^1.0.0",
+    "@samline/internal": "^1.1.0",
     "@types/node": "^24.13.5",
     "@vitest/coverage-v8": "^5.0.1",
     "axe-core": "^4.14.0",
