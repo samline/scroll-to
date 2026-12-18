@@ -18,4 +18,5 @@ allowBuilds:
 # Repository overrides (kept by sync): tsup still pulls esbuild 0.27, which has
 # GHSA-g7r4-m6w7-qqqr.
 overrides:
+  css-what: 8.1.0
   esbuild: ^0.28.1
