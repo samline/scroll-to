@@ -1,0 +1,31 @@
+# Managed by package-landing-docs (family/templates/package). Edit there, then run node family/scripts/sync.mjs.
+# Version updates once a month, grouped, after a 7-day cooldown (security updates skip the cooldown).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+      exclude: ['@samline/*']
+    ignore:
+      # Pinned family-wide by sync (one Playwright version and one set of browsers).
+      - dependency-name: '@playwright/test'
+    groups:
+      samline:
+        patterns: ['@samline/*']
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+        exclude-patterns: ['@samline/*']

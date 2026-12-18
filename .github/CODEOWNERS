@@ -1,0 +1,14 @@
+# Managed by package-landing-docs (family/templates/package). Edit there, then run node family/scripts/sync.mjs.
+# The maintainer owns everything; these paths run code or steer agents, so outside changes to them get the closest review.
+*                    @samline
+/.github/            @samline
+/package.json        @samline
+/pnpm-lock.yaml      @samline
+/pnpm-workspace.yaml @samline
+/scripts/            @samline
+/AGENTS.md           @samline
+/CLAUDE.md           @samline
+/.agents/            @samline
+/.claude/            @samline
+/.codex/             @samline
+/skills/             @samline
