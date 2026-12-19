@@ -12,20 +12,20 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/sitemap": "^3.7.7",
     "@resvg/resvg-js": "^2.6.2",
-    "@samline/drawer": "6.1.0",
-    "@tailwindcss/vite": "4.3.0",
+    "@samline/drawer": "6.1.4",
+    "@tailwindcss/vite": "4.3.5",
     "astro": "^7.3.8",
     "tailwindcss": "4.3.0"
   },
   "private": true,
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "@astrojs/compiler-rs": "0.5.1",
+    "@astrojs/compiler-rs": "0.6.0",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.1",
     "typescript": "^5.9.3",
-    "vite": "8.3.8"
+    "vite": "8.4.2"
   }
 }
