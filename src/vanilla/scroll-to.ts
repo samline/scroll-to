@@ -218,8 +218,8 @@ const resolveOffset = (
   const text = value.trim()
   if (text === 'auto') return stuckOffset(container, view, target)
   if (text === 'css') return cssOffset(container, target, view.height)
-  if (/^-?\d*\.?\d+%$/.test(text)) return (view.height * parseFloat(text)) / 100
-  if (/^-?\d*\.?\d+(px)?$/.test(text)) return parseFloat(text)
+  if (/^-?(?:\d+|\d*\.\d+)%$/.test(text)) return (view.height * parseFloat(text)) / 100
+  if (/^-?(?:\d+|\d*\.\d+)(px)?$/.test(text)) return parseFloat(text)
   try {
     const element = document.querySelector(text)
     return element ? element.getBoundingClientRect().height : 0

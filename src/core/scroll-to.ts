@@ -292,7 +292,7 @@ export const durationFor = (
  * percentages of `size`; `null` when `value` is not relative.
  */
 export const relativeTo = (value: string, current: number, size: number): number | null => {
-  const match = /^([+-])=\s*(\d*\.?\d+)(px|%)?$/.exec(value.trim())
+  const match = /^([+-])=\s*((?:\d+|\d*\.\d+))(px|%)?$/.exec(value.trim())
   if (!match) return null
   const amount = parseFloat(match[2]!) * (match[3] === '%' ? size / 100 : 1)
   return current + (match[1] === '-' ? -amount : amount)

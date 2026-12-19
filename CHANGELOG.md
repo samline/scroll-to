@@ -6,6 +6,7 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 
 ### Fixed
 
+- Parse decimal distances without overlapping digit matches.
 - Resolve CommonJS imports to CommonJS declarations in TypeScript node16 and node18 modes.
 
 ## [1.6.0] - 2026-11-19
