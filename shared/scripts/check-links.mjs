@@ -20,7 +20,8 @@ const decodePath = (value, url, from) => {
 // Inspect generated static markup, excluding inert templates and script/style contents.
 function markup(html) {
   const tags = []
-  const live = html.replace(/<(template|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+  // Leave a separator between adjacent fragments so they cannot form a new tag.
+  const live = html.replace(/<(template|script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
   for (const match of live.matchAll(/<([a-z][\w:-]*)\b([^<>]*?)>/gi)) {
     const attrs = Object.fromEntries(
       [...match[2].matchAll(/(?:^|\s)([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(attr => [

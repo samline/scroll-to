@@ -87,13 +87,9 @@ export const DEFAULT_ICONS = {
 export const README_HEADINGS = README_SECTIONS
 export const LIMITS = { title: 20, descriptionMin: 70, descriptionMax: 160, faq: 8 }
 
-const decode = value =>
-  value
-    .replaceAll('&amp;', '&')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
+// Decode one layer only. An encoded ampersand can introduce another entity.
+const entities = { amp: '&', quot: '"', '#39': "'", lt: '<', gt: '>' }
+const decode = value => value.replace(/&(amp|quot|#39|lt|gt);/g, (_, name) => entities[name])
 const exists = path =>
   access(path).then(
     () => true,
@@ -113,7 +109,7 @@ async function pages(directory, prefix = '') {
 }
 
 const plain = value =>
-  decode(value.replace(/<[^>]*>/g, ''))
+  decode(value.replace(/<[^>]*>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim()
 
