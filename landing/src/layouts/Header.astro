@@ -88,6 +88,7 @@ import { project } from '../../../shared/lib/project.mjs'
 </package-site-header>
 
 <script>
+  import { watchKeyboard } from '../../../shared/lib/watch-keyboard'
   import { mountElements } from '../../../shared/lib/mount-elements'
 
   mountElements('package-site-header', element => {
@@ -100,8 +101,10 @@ import { project } from '../../../shared/lib/project.mjs'
       )
     })
     observer.observe(element)
+    const stop = watchKeyboard(element)
     return () => {
       observer.disconnect()
+      stop?.()
     }
   })
 </script>

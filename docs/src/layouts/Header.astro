@@ -43,6 +43,7 @@ const repository = manifest.repository.url.replace(/^git\+/, '').replace(/\.git$
 </package-site-docs-header>
 
 <script>
+  import { watchKeyboard } from '../../../shared/lib/watch-keyboard'
   import { mountElements } from '../../../shared/lib/mount-elements'
 
   mountElements('package-site-docs-header', element => {
@@ -53,7 +54,9 @@ const repository = manifest.repository.url.replace(/^git\+/, '').replace(/\.git$
       )
     )
     observer.observe(element)
+    const stop = watchKeyboard(element)
     return () => {
+      stop?.()
       observer.disconnect()
     }
   })

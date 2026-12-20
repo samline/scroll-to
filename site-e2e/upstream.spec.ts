@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { customPreviews, customPreviewsReason } from './custom-previews'
+import { lastCopied, recordClipboard } from './clipboard'
 
 test('all destinations load only local WOFF2 faces and two heading preloads', async ({ page }) => {
   for (const path of ['./', 'examples/', 'docs/']) {
@@ -8,8 +8,11 @@ test('all destinations load only local WOFF2 faces and two heading preloads', as
     page.on('request', record)
     await page.goto(path)
     await page.evaluate(() => document.fonts.ready)
-    const fonts = requests.filter(url => /\.(woff2|ttf)$/.test(url))
-    expect(fonts).toHaveLength(3)
+    // Unique URLs: WebKit requests a preloaded face again when it uses it, and
+    // Firefox only loads the code face once a page renders code with it.
+    const fonts = [...new Set(requests.filter(url => /\.(woff2|ttf)$/.test(url)))]
+    expect(fonts.length).toBeGreaterThanOrEqual(2)
+    expect(fonts.length).toBeLessThanOrEqual(3)
     expect(
       fonts.every(
         url => url.endsWith('.woff2') && new URL(url).origin === new URL(page.url()).origin
@@ -17,6 +20,10 @@ test('all destinations load only local WOFF2 faces and two heading preloads', as
     ).toBe(true)
     expect(requests.filter(url => /fonts\.(bunny|googleapis|gstatic)/.test(url))).toEqual([])
     await expect(page.locator('link[rel=preload][as=font]')).toHaveCount(2)
+    const preloaded = await page
+      .locator('link[rel=preload][as=font]')
+      .evaluateAll(links => links.map(link => (link as HTMLLinkElement).href))
+    for (const href of preloaded) expect(fonts).toContain(href)
     const icon = await page.locator('package-site-theme svg:visible').boundingBox()
     const expected = await page.evaluate(
       () => parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.125
@@ -44,7 +51,6 @@ test('icon-only header controls keep square icons on narrow screens', async ({ p
 })
 
 test('delayed scripts reserve command and tab geometry without hiding source', async ({ page }) => {
-  test.skip(customPreviews, customPreviewsReason)
   await page.setViewportSize({ width: 390, height: 900 })
   let release!: () => void
   const ready = new Promise<void>(resolve => (release = resolve))
@@ -65,22 +71,36 @@ test('delayed scripts reserve command and tab geometry without hiding source', a
       )
     )
     const command = page.locator('.install-shortcut')
-    const tabs = page.locator('#demo [data-tabs]').first()
+    const tabs = page.locator('#how [data-tabs^="install-"]').first()
     for (const control of [command.locator('button'), tabs]) {
       await expect(control).toHaveAttribute('inert', '')
       await expect(control).toBeHidden()
       expect((await control.boundingBox())!.height).toBeGreaterThan(0)
     }
     const before = await command.boundingBox()
-    const header = page.locator('#demo .studio-header')
-    const headerBefore = await header.boundingBox()
+    const header = page.locator('#how [data-group^="install-"] > div:first-child')
+    // The live preview above the installer can grow independently.
+    // Compare the tab strip with its own installation card.
+    const geometry = () =>
+      header.evaluate(el => {
+        const rect = el.getBoundingClientRect()
+        const parent = el.closest('article')!.getBoundingClientRect()
+        return [rect.x - parent.x, rect.y - parent.y, rect.width, rect.height]
+      })
+    const headerBefore = await geometry()
     release()
-    await page.waitForLoadState('networkidle')
+    // Deferred modules run before DOMContentLoaded. Network idle can occur
+    // while a routed module is still paused.
+    await page.waitForLoadState('domcontentloaded')
     await expect(command.locator('button')).toBeVisible()
     await expect(tabs).toBeVisible()
     expect(await command.boundingBox()).toEqual(before)
-    expect(await header.boundingBox()).toEqual(headerBefore)
-    await expect(page.locator('#demo .panels > [data-panel]:visible')).toHaveCount(1)
+    // Relative positions can differ by a fraction of a layout unit.
+    const headerAfter = await geometry()
+    headerBefore.forEach((value, index) => expect(headerAfter[index]).toBeCloseTo(value, 2))
+    await expect(
+      page.locator('#how [data-group^="install-"] > .panels > [data-panel]:visible')
+    ).toHaveCount(1)
   } finally {
     release()
   }
@@ -89,7 +109,6 @@ test('delayed scripts reserve command and tab geometry without hiding source', a
 test('initial tab selection has no color transition, with normal keyboard interaction intact', async ({
   page,
 }) => {
-  test.skip(customPreviews, customPreviewsReason)
   await page.addInitScript(() => {
     const transitions: string[] = []
     Object.assign(window, { initialTabTransitions: transitions })
@@ -99,7 +118,7 @@ test('initial tab selection has no color transition, with normal keyboard intera
     })
   })
   await page.goto('./')
-  const tabs = page.locator('#demo [data-tabs]').first()
+  const tabs = page.locator('#how [data-tabs^="install-"]').first()
   await expect(tabs).toBeVisible()
   await page.waitForTimeout(250)
   expect(await page.evaluate(() => Reflect.get(window, 'initialTabTransitions'))).toEqual([])
@@ -120,9 +139,8 @@ test('initial tab selection has no color transition, with normal keyboard intera
 
 test('copy reads live highlighted source and falls back to selecting it when denied', async ({
   page,
-  context,
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await recordClipboard(page)
   await page.goto('./')
   const frame = page
     // :visible skips frames in inactive tabs, such as the Installer's HTML / CDN panel.
@@ -134,7 +152,7 @@ test('copy reads live highlighted source and falls back to selecting it when den
     el.textContent = '<p>Live & literal</p>\n'
   })
   await frame.getByRole('button').click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('<p>Live & literal</p>\n')
+  expect(await lastCopied(page)).toBe('<p>Live & literal</p>\n')
   await page.evaluate(() =>
     Object.defineProperty(navigator.clipboard, 'writeText', {
       configurable: true,
@@ -151,30 +169,23 @@ test('copy reads live highlighted source and falls back to selecting it when den
 test('scopes reconnect once and an open drawer releases its lock on same-batch reinsertion', async ({
   page,
 }) => {
-  test.skip(customPreviews, customPreviewsReason)
   await page.setViewportSize({ width: 390, height: 900 })
   await page.goto('./')
-  const demo = page.locator('package-site-demo').first()
-  await expect(demo).toHaveAttribute('data-mounted', 'true')
-  const output = demo.locator('output[data-readout]').first()
-  const initial = await output.textContent()
-  await demo.locator('[data-sample]').first().click()
-  // Samples may update asynchronously in an adapted package: wait for the change.
-  await expect(output).not.toHaveText(initial!)
-  const sampled = await output.textContent()
-  await page.evaluate(() => {
-    const root = document.querySelector('package-site-demo')!
+  const installer = page.locator('#how [data-group^="install-"]').first()
+  const tabs = installer.getByRole('tab')
+  await tabs.nth(1).click()
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
+  await installer.evaluate(root => {
     const parent = root.parentNode!
     const next = root.nextSibling
     root.remove()
     parent.insertBefore(root, next)
   })
-  // One remount: controls work once, without duplicated or lost listeners.
-  await expect(demo).toHaveAttribute('data-mounted', 'true')
-  await demo.locator('[data-reset]').click()
-  await expect(output).toHaveText(initial!)
-  await demo.locator('[data-sample]').first().click()
-  await expect(output).toHaveText(sampled!)
+  await tabs.first().click()
+  await tabs.first().press('ArrowRight')
+  await expect(tabs.nth(1)).toBeFocused()
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
+  await expect(installer.getByRole('tabpanel')).toHaveCount(1)
   const trigger = page.locator('[data-menu-trigger]')
   await trigger.click()
   await expect(trigger).toHaveAttribute('aria-expanded', 'true')

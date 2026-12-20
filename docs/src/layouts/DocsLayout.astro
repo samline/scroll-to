@@ -119,8 +119,9 @@ const t = getI18n(Astro)
     padding: 2.5rem 0 0;
     scroll-margin-top: calc(var(--docs-header-height, 4.5rem) + 2.5rem);
   }
-  /* Moving back with the keyboard never leaves the focused control under the header. */
-  main :global(:where(a, button, input, select, textarea, summary, pre)) {
+  /* Moving back with the keyboard never leaves the focused element under the header,
+     including scroll containers, which Firefox makes focusable without tabindex. */
+  main :global(:where(*)) {
     scroll-margin-top: calc(var(--docs-header-height, 4.5rem) + 2.5rem);
   }
   .desktop-toc {

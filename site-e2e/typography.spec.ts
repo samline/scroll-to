@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test'
-import { customPreviews, customPreviewsReason } from './custom-previews'
 
 test('long API page titles and descriptions wrap at enlarged mobile text without clipping', async ({
   page,
@@ -35,10 +34,9 @@ test('long API page titles and descriptions wrap at enlarged mobile text without
 })
 
 test('expanded source files stay inside mobile gutters with enlarged text', async ({ page }) => {
-  test.skip(customPreviews, customPreviewsReason)
   await page.setViewportSize({ width: 320, height: 900 })
   await page.goto('examples/')
-  await page.locator('.playground > details > summary').first().click()
+  await page.locator('[data-package-example] summary').first().click()
   const viewer = page.locator('[data-code-files]:visible').first()
   for (const size of ['100%', '200%']) {
     await page.evaluate(size => {
@@ -46,6 +44,10 @@ test('expanded source files stay inside mobile gutters with enlarged text', asyn
     }, size)
     for (const tab of await viewer.getByRole('tab').all()) {
       await tab.click()
+      await page.evaluate(async () => {
+        await document.fonts.ready
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+      })
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
         size

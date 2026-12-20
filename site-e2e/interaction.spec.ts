@@ -20,6 +20,10 @@ test('moving back with the keyboard never hides the focused control under the he
     const hidden: string[] = []
     for (let step = 0; step < 80; step++) {
       await page.keyboard.press('Shift+Tab')
+      // Firefox and WebKit scroll to the focused control a frame later than Chromium.
+      await page.evaluate(
+        () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+      )
       const found = await page.evaluate(selector => {
         const active = document.activeElement
         if (!active?.closest('main')) return active?.closest('footer') ? '' : 'end'

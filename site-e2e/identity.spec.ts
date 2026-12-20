@@ -41,10 +41,10 @@ test('package identity and compatibility preserve the shared Hero composition', 
   }
 })
 
-test('headers stay on one row and keep their actions visible', async ({ page }) => {
-  // Sibling names are short (@samline/formatter is the longest published one).
-  // Between 64rem and 75rem GitHub is icon-only and the version badge hides.
-  for (const path of ['./', 'examples/', 'docs/'])
+for (const path of ['./', 'examples/', 'docs/'])
+  test(path + ' headers stay on one row and keep their actions visible', async ({ page }) => {
+    // Sibling names are short (@samline/formatter is the longest published one).
+    // Between 64rem and 75rem GitHub is icon-only and the version badge hides.
     for (const width of [1024, 1100, 1200, 1280, 1440]) {
       await page.setViewportSize({ width, height: 800 })
       await page.goto(path)
@@ -72,4 +72,4 @@ test('headers stay on one row and keep their actions visible', async ({ page }) 
         ).toBeVisible()
       }
     }
-})
+  })

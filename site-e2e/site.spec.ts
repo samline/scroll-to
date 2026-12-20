@@ -1,17 +1,11 @@
 import { test, expect } from '@playwright/test'
+import { lastCopied, recordClipboard } from './clipboard'
 import { readFile, readdir } from 'node:fs/promises'
 import { codeColors } from '../shared/testing/code-colors'
 import { project } from '../shared/lib/project.mjs'
-import {
-  scenarios,
-  presetIds,
-  demoModes,
-  type DemoPreset,
-} from '../shared/i18n/translations/en/demo'
-import { localBuilds } from './demo-builds'
+import examples from '../site/examples'
+import { build } from 'esbuild'
 import { readBuild, routeExample } from './demo-routing'
-import type { Page } from '@playwright/test'
-import { customPreviews, customPreviewsReason } from './custom-previews'
 const articles = (
   await readdir(new URL('../docs/src/content/docs/', import.meta.url), { recursive: true })
 )
@@ -97,9 +91,12 @@ test('all routes share readable metadata and fit both themes and enlarged mobile
 test('Home, Examples and Docs share the title font pairing and actual preview', async ({
   page,
 }) => {
-  test.skip(customPreviews, customPreviewsReason)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
   for (const path of ['', 'examples/', 'docs/getting-started/']) {
     await page.goto(path || './')
+    if (!path) await expect(page.locator(`#demo ${project.skill}-demo`)).toBeVisible()
     const styles = await page.locator('h1').evaluate(el => ({
       primary: getComputedStyle(el).fontFamily,
       weight: getComputedStyle(el).fontWeight,
@@ -111,45 +108,39 @@ test('Home, Examples and Docs share the title font pairing and actual preview', 
     expect(styles.accent).toContain('Instrument Serif')
     expect(styles.style).toBe('italic')
   }
-  // Every scenario's live preview obeys the catalog contract on all three routes:
-  // samples change the field and readouts, Reset restores the initial state.
-  for (const path of ['', 'examples/', 'docs/guides/examples/']) {
-    await page.goto(path || './')
-    for (const preset of presetIds) {
-      const item = scenarios[preset]
-      const demo = page.locator(`package-site-demo[data-preset="${preset}"]`).first()
-      if (!path)
-        await page.locator('#demo').getByRole('tab', { name: item.tab, exact: true }).click()
-      await expect(demo).toBeVisible()
-      const field = demo.getByRole('textbox', { name: item.field.label, exact: true })
-      const first = demo.locator('output[data-readout]').first()
-      const initial = await first.textContent()
-      await demo.getByRole('button', { name: item.samples[0].label, exact: true }).click()
-      await expect(field).toHaveValue(item.samples[0].value)
-      await expect(first).not.toHaveText(initial!)
-      await demo.getByRole('button', { name: 'Reset', exact: true }).click()
-      await expect(field).toHaveValue(item.field.value)
-      await expect(first).toHaveText(initial!)
-    }
+  expect(examples.length).toBeGreaterThan(0)
+  for (const path of ['examples/', 'docs/guides/examples/']) {
+    await page.goto(path)
+    const previews = page.locator('[data-package-example]')
+    await expect(previews).toHaveCount(examples.length)
+    // Exercise the visitor's control, then verify each preview's own reset
+    // without scrolling through an entire gallery of animated demos.
+    await previews.first().locator('[data-preview-reset]').click()
+    const states = await previews.evaluateAll(items =>
+      items.map(item => {
+        const id = item.getAttribute('data-package-example')!.slice('site/'.length)
+        const content = () => item.querySelector('[data-preview-stage] > :not(style,script)')
+        const before = content()
+        const reset = item.querySelector<HTMLButtonElement>('[data-preview-reset]')
+        const visible = !!before?.getClientRects().length
+        reset?.click()
+        const ready =
+          !!reset?.getClientRects().length &&
+          !before?.isConnected &&
+          !!content()?.getClientRects().length
+        return { id, visible, ready }
+      })
+    )
+    expect(states, path).toEqual(examples.map(({ id }) => ({ id, visible: true, ready: true })))
+    expect(errors, path).toEqual([])
   }
 })
-const codeFor = async (page: Page, preset: DemoPreset, mode: string) => {
-  const root = page.locator(
-    `[data-demo-code="${preset}"] [data-panel="${mode}"], [data-demo-code="${preset}"] [data-mode="${mode}"]`
-  )
-  const files: Record<string, string> = {}
-  for (const id of ['html', 'css', 'javascript', 'complete'])
-    files[id] = (await root.locator(`[data-code-files] [data-panel="${id}"] code`).textContent())!
-  return files
-}
 test('file tabs copy exact highlighted source and feedback resets independently', async ({
   page,
-  context,
 }) => {
-  test.skip(customPreviews, customPreviewsReason)
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await recordClipboard(page)
   await page.goto('examples/')
-  const section = page.locator(`#${presetIds[0]}`)
+  const section = page.locator('[data-package-example]').first()
   await section.getByText('Explore the code', { exact: true }).click()
   const viewer = section.locator('[data-code-files]:visible').first()
   for (const label of ['HTML', 'CSS', 'JavaScript', 'Complete file']) {
@@ -159,84 +150,89 @@ test('file tabs copy exact highlighted source and feedback resets independently'
     expect(await panel.locator('code span[style]').count()).toBeGreaterThan(2)
     const copy = panel.getByRole('button')
     await copy.click()
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text)
+    expect(await lastCopied(page)).toBe(text)
     await expect(copy).toContainText('Copied!')
     await expect(copy).toContainText('Copy', { timeout: 4000 })
   }
 })
-test("every scenario's copied files and complete document run in each loading mode", async ({
+test('every package example runs as split files and a complete document in both loading modes', async ({
   page,
   context,
 }) => {
-  test.skip(customPreviews, customPreviewsReason)
   test.setTimeout(120000)
+  const errors: string[] = []
   const builds = {
     cdnScript: project.delivery.cdnScript,
     npmName: project.npmName,
-    iife: localBuilds.iife ? await readBuild(localBuilds.iife, 'iife') : null,
-    esm: localBuilds.esm ? await readBuild(localBuilds.esm, 'esm') : null,
+    iife: await readBuild(`dist/browser/${project.skill}.global.js`, 'iife'),
+    esm: null,
   }
   await page.goto('examples/')
-  for (const preset of presetIds) {
-    const item = scenarios[preset]
-    // Expected readouts come from the live preview, sample by sample.
-    const live = page.locator(`#${preset} package-site-demo`)
-    const steps: { value: string; choice?: string; readouts: string[] }[] = []
-    const read = (root: typeof live) =>
-      root.locator('output[data-readout]').evaluateAll(els => els.map(el => el.textContent ?? ''))
-    let choice = 'choice' in item ? item.choice.initial : undefined
-    steps.push({ value: item.field.value, choice, readouts: await read(live) })
-    for (const sample of item.samples) {
-      await live.getByRole('button', { name: sample.label, exact: true }).click()
-      choice = sample.choice ?? choice
-      steps.push({ value: sample.value, choice, readouts: await read(live) })
-    }
-    await live.getByRole('button', { name: 'Reset', exact: true }).click()
-    for (const mode of demoModes) {
-      const files = await codeFor(page, preset, mode)
-      const example = await context.newPage()
-      const errors: string[] = []
-      example.on('pageerror', error => errors.push(error.message))
-      await routeExample(example, files, builds)
-      // Navigate (never setContent) so each document gets fresh globals: classic
-      // scripts declare top-level consts that would collide in one global scope.
-      for (const document of ['index.html', 'complete/index.html']) {
-        await example.goto(`https://example.test/${document}`)
-        const field = example.getByRole('textbox', { name: item.field.label, exact: true })
-        for (const step of steps) {
-          if ('choice' in item && step.choice)
-            await example
-              .getByRole('combobox', { name: item.choice.label })
-              .selectOption(step.choice)
-          await field.fill(step.value)
-          expect(await read(example.locator('main')), `${preset} ${mode} ${document}`).toEqual(
-            step.readouts
-          )
+  const example = await context.newPage()
+  example.on('pageerror', error => errors.push(error.message))
+  example.on('requestfailed', request => errors.push(request.url()))
+  for (const { id } of examples) {
+    for (const mode of ['cdn', 'esm']) {
+      const panel = page.locator(
+        `[data-package-example="site/${id}"] [data-package-code] [data-panel="${mode}"]`
+      )
+      const files = await panel.evaluate(root => {
+        const source = (file: string) =>
+          root.querySelector(`[data-panel="${file}"] code`)?.textContent ?? ''
+        return {
+          html: source('html'),
+          javascript: source('javascript'),
+          css: source('css'),
+          complete: source('complete'),
         }
-        // A persisted pagehide keeps listeners; a real departure removes them.
-        await example.evaluate(() => {
-          window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))
-          window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))
-        })
-        if ('choice' in item)
-          await example
-            .getByRole('combobox', { name: item.choice.label })
-            .selectOption(steps[0].choice!)
-        await field.fill(steps[0].value)
-        expect(await read(example.locator('main'))).toEqual(steps[0].readouts)
-        await example.evaluate(() =>
-          window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false }))
+      })
+      expect(files.html).toContain('./main.js')
+      expect(files.javascript.trim()).not.toBe('')
+      expect(files.complete).toContain('<!doctype html>')
+      if (mode === 'esm') {
+        // Resolve the published entry points from this package's own exports.
+        const bundle = async (contents: string) => {
+          const { outputFiles } = await build({
+            stdin: { contents, resolveDir: process.cwd(), sourcefile: 'main.js' },
+            bundle: true,
+            write: false,
+            format: 'esm',
+            outfile: 'main.js',
+          })
+          const css = outputFiles.find(file => file.path.endsWith('.css'))?.text
+          const script = outputFiles.find(file => file.path.endsWith('.js'))!.text
+          return { css, script }
+        }
+        const module = /<script type="module">([\s\S]*?)<\/script>/
+        const inline = files.complete.match(module)
+        expect(inline, id).not.toBeNull()
+        const split = await bundle(files.javascript)
+        const complete = await bundle(inline![1]!)
+        files.javascript = split.script
+        files.complete = files.complete.replace(
+          module,
+          () => `<script type="module">${complete.script}</script>`
         )
-        await field.fill(steps.at(-1)!.value)
-        expect(await read(example.locator('main'))).toEqual(steps[0].readouts)
+        if (split.css)
+          files.html = files.html.replace('</head>', () => `<style>${split.css}</style></head>`)
+        if (complete.css)
+          files.complete = files.complete.replace(
+            '</head>',
+            () => `<style>${complete.css}</style></head>`
+          )
       }
-      expect(errors, `${preset} ${mode}`).toEqual([])
-      await example.close()
+      await example.unrouteAll()
+      await routeExample(example, files, builds)
+      for (const path of ['index.html', 'complete/index.html']) {
+        await example.goto(`https://example.test/${path}`)
+        await expect(example.locator('main')).toBeVisible()
+        expect(errors, `${id} ${mode} ${path}`).toEqual([])
+      }
     }
   }
+  await example.close()
 })
 test('every native select uses the shared Select styling', async ({ page }) => {
-  test.skip(customPreviews, customPreviewsReason)
   let total = 0
   for (const path of paths) {
     await page.goto(path || './')
@@ -346,7 +342,6 @@ test('all pages pass automated accessibility checks in both themes', async ({ pa
 })
 
 test('highlighting has the same computed palette across all three routes', async ({ page }) => {
-  test.skip(customPreviews, customPreviewsReason)
   for (const theme of ['dark', 'light']) {
     let reference: unknown
     for (const path of ['', 'examples/', 'docs/getting-started/']) {
@@ -356,7 +351,8 @@ test('highlighting has the same computed palette across all three routes', async
       }, theme)
       if (path === 'examples/')
         await page
-          .locator(`#${presetIds[0]}`)
+          .locator('[data-package-example]')
+          .first()
           .getByText('Explore the code', { exact: true })
           .click()
       const code =

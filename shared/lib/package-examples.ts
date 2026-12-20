@@ -80,7 +80,11 @@ const documentFor = (example: PackageExample, separate: boolean, mode: ExampleMo
       ? `<script${type} src="./main.js"${mode === 'cdn' ? ' defer' : ''}></script>`
       : `<script${type}>\n${javascript}\n</script>`,
   ]
-  return `<!doctype html>\n<html lang="en">\n<head>\n${head.filter(Boolean).join('\n')}\n</head>\n<body>\n<main>\n${example.files.html}\n</main>\n${scripts.filter(Boolean).join('\n')}\n</body>\n</html>`
+  // Several recipes already include their own main landmark and sibling navigation.
+  const body = /<main[\s>]/i.test(example.files.html)
+    ? example.files.html
+    : `<main>\n${example.files.html}\n</main>`
+  return `<!doctype html>\n<html lang="en">\n<head>\n${head.filter(Boolean).join('\n')}\n</head>\n<body>\n${body}\n${scripts.filter(Boolean).join('\n')}\n</body>\n</html>`
 }
 
 /** Formatted, copyable files for one example: separate files plus one complete document. */
