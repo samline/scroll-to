@@ -75,7 +75,9 @@ test('delayed scripts reserve command and tab geometry without hiding source', a
     for (const control of [command.locator('button'), tabs]) {
       await expect(control).toHaveAttribute('inert', '')
       await expect(control).toBeHidden()
-      expect((await control.boundingBox())!.height).toBeGreaterThan(0)
+      // Hidden controls can have a null Playwright box while reserving layout space.
+      const height = () => control.evaluate(el => el.getBoundingClientRect().height)
+      await expect.poll(height).toBeGreaterThan(0)
     }
     const before = await command.boundingBox()
     const header = page.locator('#how [data-group^="install-"] > div:first-child')
@@ -87,6 +89,13 @@ test('delayed scripts reserve command and tab geometry without hiding source', a
         const parent = el.closest('article')!.getBoundingClientRect()
         return [rect.x - parent.x, rect.y - parent.y, rect.width, rect.height]
       })
+    // Let the browser finish font layout before recording the baseline.
+    await page.evaluate(
+      () =>
+        new Promise<void>(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+        )
+    )
     const headerBefore = await geometry()
     release()
     // Deferred modules run before DOMContentLoaded. Network idle can occur
@@ -96,8 +105,7 @@ test('delayed scripts reserve command and tab geometry without hiding source', a
     await expect(tabs).toBeVisible()
     expect(await command.boundingBox()).toEqual(before)
     // Relative positions can differ by a fraction of a layout unit.
-    const headerAfter = await geometry()
-    headerBefore.forEach((value, index) => expect(headerAfter[index]).toBeCloseTo(value, 2))
+    await expect.poll(geometry).toEqual(headerBefore.map(value => expect.closeTo(value, 2)))
     await expect(
       page.locator('#how [data-group^="install-"] > .panels > [data-panel]:visible')
     ).toHaveCount(1)
