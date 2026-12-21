@@ -1,4 +1,5 @@
 ---
+import Select from '../../shared/components/Select.astro'
 import './_shared.css'
 
 const easings = [
@@ -7,18 +8,13 @@ const easings = [
   ['ease-out-back', 'Ease out back'],
   ['cubic-bezier(0.2, 0.8, 0.2, 1)', 'cubic-bezier(0.2, 0.8, 0.2, 1)'],
   ['linear', 'Linear'],
-]
+] as const
 ---
 
 <div class="preview scroll-to-example">
   <div class="pager">
     <button type="button" class="pill" data-prev>Previous</button>
-    <label>
-      Easing
-      <select data-easing>
-        {easings.map(([value, label]) => <option value={value}>{label}</option>)}
-      </select>
-    </label>
+    <Select id="pages-easing" label="Easing" data-easing options={easings} />
     <button type="button" class="pill" data-next>Next</button>
   </div>
   <div class="pages-strip" data-preview="pages" tabindex="0" role="region" aria-label="Card pages">
@@ -68,20 +64,6 @@ const easings = [
     font-size: 0.875rem;
     color: var(--color-text-subtle);
   }
-  .pager label {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-  }
-  .pager select {
-    font: inherit;
-    color: var(--color-text);
-    background: var(--color-bg);
-    border: 0.0625rem solid var(--color-field-border);
-    border-radius: var(--radius-control);
-    min-height: 2.75rem;
-    padding: 0.25rem 0.5rem;
-  }
   .pages-strip {
     display: flex;
     gap: 1rem;
@@ -100,24 +82,5 @@ const easings = [
     background: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg));
     color: var(--color-text);
     font-size: 0.875rem;
-  }
-  .pager select {
-    appearance: none;
-    padding-inline-end: 2.75rem;
-    background-image:
-      linear-gradient(45deg, transparent calc(50% - 0.0625rem), currentColor calc(50% - 0.0625rem) calc(50% + 0.0625rem), transparent calc(50% + 0.0625rem)),
-      linear-gradient(135deg, transparent calc(50% - 0.0625rem), currentColor calc(50% - 0.0625rem) calc(50% + 0.0625rem), transparent calc(50% + 0.0625rem));
-    background-position:
-      right 1.375rem center,
-      right 1rem center;
-    background-size: 0.375rem 0.375rem;
-    background-repeat: no-repeat;
-    cursor: pointer;
-  }
-  /* Forced colors drop background images: keep the native arrow there. */
-  @media (forced-colors: active) {
-    .pager select {
-      appearance: auto;
-    }
   }
 </style>
