@@ -102,7 +102,7 @@ The listener sits on `document`, so it keeps working across Astro view transitio
 
 ## Shopify
 
-Load the pinned classic script once from theme assets. Copy the `dist/browser/scroll-to.global.js` to `assets/scroll-to.global.js` from the matching published release (`@samline/scroll-to@1.6.0`), then include it once in `layout/theme.liquid` before `</body>`:
+Load the pinned classic script once from theme assets. Copy the `dist/browser/scroll-to.global.js` to `assets/scroll-to.global.js` from the matching published release (`@samline/scroll-to@1.6.1`), then include it once in `layout/theme.liquid` before `</body>`:
 
 ```liquid
 {{ 'scroll-to.global.js' | asset_url | script_tag }}
@@ -119,11 +119,11 @@ The script starts its click handling on load, and the listener sits on `document
 
 ## WordPress
 
-Enqueue the pinned script from your theme or plugin, copied from the matching published release (`@samline/scroll-to@1.6.0`), in the `wp_enqueue_scripts` hook. The `strategy` argument needs WordPress 6.3 or later.
+Enqueue the pinned script from your theme or plugin, copied from the matching published release (`@samline/scroll-to@1.6.1`), in the `wp_enqueue_scripts` hook. The `strategy` argument needs WordPress 6.3 or later.
 
 ```php
 add_action('wp_enqueue_scripts', function () {
-  wp_enqueue_script('scroll-to', plugins_url('assets/scroll-to.global.js', __FILE__), [], '1.6.0', [
+  wp_enqueue_script('scroll-to', plugins_url('assets/scroll-to.global.js', __FILE__), [], '1.6.1', [
     'in_footer' => true,
     'strategy' => 'defer',
   ]);

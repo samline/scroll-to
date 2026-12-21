@@ -2,7 +2,7 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [semver](https://semver.org/).
 
-## [Unreleased]
+## [1.6.1] - 2026-12-21
 
 ### Fixed
 

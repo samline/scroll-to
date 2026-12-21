@@ -1,6 +1,6 @@
 {
   "status": "verified",
-  "packageVersion": "1.6.0",
+  "packageVersion": "1.6.1",
   "capabilityReview": {
     "status": "verified",
     "integrations": [
@@ -268,5 +268,5 @@
       "reviewed": true
     }
   ],
-  "notes": "Content reviewed in the utils collection site (1.0.0), then moved to this repository's standalone site on 2026-11-14. 1.1.0 added the lifecycle guide and the progress and events examples; 1.2.0 added the aim and timing guide and the stacked and pages examples; 1.3.0 added the sections guide and the steps and faq examples; 1.4.0 added the highlight and back to top guide and the highlight and back-to-top examples; 1.5.0 added nested boxes, scroll snap and right to left to the layouts guide and the nested example; 1.6.0 added the queues and guided tours guide, the sequence entry and the tour example. Source hashes were recomputed against @samline/scroll-to@1.6.0."
+  "notes": "Content reviewed in the utils collection site (1.0.0), then moved to this repository's standalone site on 2026-11-14. 1.1.0 added the lifecycle guide and the progress and events examples; 1.2.0 added the aim and timing guide and the stacked and pages examples; 1.3.0 added the sections guide and the steps and faq examples; 1.4.0 added the highlight and back to top guide and the highlight and back-to-top examples; 1.5.0 added nested boxes, scroll snap and right to left to the layouts guide and the nested example; 1.6.1 added the queues and guided tours guide, the sequence entry and the tour example. Source hashes were recomputed against @samline/scroll-to@1.6.1."
 }
