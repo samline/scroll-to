@@ -1,3 +1,4 @@
+import { exampleSelect } from '../shared/lib/example-select'
 // Copyable files are complete pages: they load the published browser bundle
 // (window.ScrollTo handles links on its own) and scroll the page itself. The
 // previews in examples/*.astro import the package and scroll inside a box.
@@ -326,6 +327,7 @@ ${Array.from({ length: 12 }, (_, i) => `  <article>Card ${i + 1}</article>`).joi
       css: `body { font-family: system-ui, sans-serif; }
 .pager { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
 .pager select { min-height: 2.75rem; }
+${exampleSelect('.pager select')}
 .strip { display: flex; gap: 1rem; max-width: 40rem; overflow-x: auto; overscroll-behavior-x: contain; padding: 0.5rem; border: 1px solid #ddd; }
 .strip article { flex: 0 0 12rem; height: 8rem; display: grid; place-items: center; border-radius: 0.5rem; background: #f4ede6; }`,
       js: `const strip = document.querySelector('#strip')

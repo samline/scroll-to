@@ -1,3 +1,4 @@
+import { exampleSelect } from './example-select'
 import behaviorSource from './demo-behavior.js?raw'
 import demo, {
   scenarios,
@@ -76,9 +77,7 @@ export const stylesFor = (_preset?: DemoPreset) => `.demo-scenario {
   border-radius: 0.5rem;
   font: inherit;
 }
-.demo-scenario select {
-  cursor: pointer;
-}
+${exampleSelect('.demo-scenario select')}
 .demo-scenario input:focus-visible,
 .demo-scenario select:focus-visible {
   outline: 0.125rem solid ${project.accentLight};
