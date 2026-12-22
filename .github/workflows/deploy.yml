@@ -3,6 +3,15 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # Agent files and the other workflows never reach the built site.
+    paths-ignore:
+      - '.agents/**'
+      - '.claude/**'
+      - '.codex/**'
+      - '**/AGENTS.md'
+      - '**/CLAUDE.md'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/site.yml'
   workflow_dispatch:
 
 permissions:
