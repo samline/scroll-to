@@ -6,7 +6,9 @@ import assert from 'node:assert/strict'
 const element = name => ({ name, isConnected: true, dataset: {}, matches: () => false })
 const elements = [element('first'), element('broken'), element('last')]
 globalThis.HTMLElement = function HTMLElement() {}
-globalThis.MutationObserver = function MutationObserver() {
+let notify
+globalThis.MutationObserver = function MutationObserver(callback) {
+  notify = callback
   return { observe() {} }
 }
 globalThis.document = {
@@ -24,11 +26,19 @@ test('one failing setup does not stop later elements from mounting', async () =>
     mountElements('[data-demo]', item => {
       if (item.name === 'broken') throw new Error('broken preview')
       mounted.push(item.name)
+      return () => {
+        if (item.name === 'first') throw new Error('broken cleanup')
+      }
     })
     assert.deepEqual(mounted, ['first', 'last'])
     assert.equal(elements[2].dataset.mounted, 'true')
     assert.equal(elements[1].dataset.mounted, undefined)
     assert.equal(errors.length, 1)
+    for (const item of elements) item.isConnected = false
+    notify([{ removedNodes: [], addedNodes: [] }])
+    assert.equal(errors.length, 2)
+    assert.equal(elements[0].dataset.mounted, undefined)
+    assert.equal(elements[2].dataset.mounted, undefined)
     assert.match(String(errors[0][0]), /\[data-demo\]/)
   } finally {
     console.error = original

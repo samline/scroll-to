@@ -35,7 +35,11 @@ const observer = new MutationObserver(records => {
       // A root can leave and reenter in the same DOM operation. It still needs
       // cleanup (for example an open Drawer must release its scroll lock).
       if (element.isConnected && !removed.some(node => node.contains(element))) continue
-      cleanup?.()
+      try {
+        cleanup?.()
+      } catch (error) {
+        console.error('mountElements cleanup failed', element, error)
+      }
       mounted.delete(element)
       delete element.dataset.mounted
     }

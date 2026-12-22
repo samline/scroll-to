@@ -19,7 +19,7 @@ await writeFile(
 )
 await writeFile(new URL('../landing/dist/.nojekyll', import.meta.url), '')
 // Retired documentation routes (for example a former Starlight site) keep working,
-// including fragments: scripts/doc-migration.json maps each old route, relative
+// including fragments: site-tools/doc-migration.json maps each old route, relative
 // to the site root, to its new docs route.
 const { redirects = {} } = JSON.parse(
   await readFile(new URL('./doc-migration.json', import.meta.url), 'utf8')
