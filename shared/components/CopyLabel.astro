@@ -1,0 +1,34 @@
+---
+interface Props {
+  label: string
+  success: string
+  fallback: string
+}
+const { label, success, fallback } = Astro.props
+---
+
+<span class="copy-label" data-success={success} data-fallback={fallback}>
+  <span data-copy-label="">{label}</span>
+</span>
+
+<style>
+  .copy-label {
+    display: inline-grid;
+    place-items: center;
+    white-space: nowrap;
+  }
+  .copy-label > span,
+  .copy-label::before,
+  .copy-label::after {
+    grid-area: 1 / 1;
+  }
+  /* Reserve both translations without adding them to the accessible name. */
+  .copy-label::before {
+    content: attr(data-success);
+    visibility: hidden;
+  }
+  .copy-label::after {
+    content: attr(data-fallback);
+    visibility: hidden;
+  }
+</style>

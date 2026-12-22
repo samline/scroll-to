@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
 import { getI18n } from '../i18n/utils'
+import CopyLabel from './CopyLabel.astro'
 import Icon from './Icon.astro'
 interface Props extends HTMLAttributes<'div'> {
   text?: string
@@ -23,7 +24,7 @@ const t = getI18n(Astro).controls.copy
   data-variant={variant}
 >
   <button type="button" aria-label={ariaLabel} inert>
-    <span data-copy-label="">{t.label}</span>
+    <CopyLabel label={t.label} success={t.copiedLabel} fallback={t.selectedLabel} />
     <Icon name="copy" size="0.875rem" />
   </button>
   <span
