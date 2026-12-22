@@ -264,3 +264,42 @@ for (const control of ['menu', 'search']) {
     await expect(trigger).toBeFocused()
   })
 }
+
+test('Docs installation preserves the first code frame position while tabs initialize', async ({
+  page,
+}) => {
+  let release!: () => void
+  const ready = new Promise<void>(resolve => {
+    release = resolve
+  })
+  await page.route('**/_astro/Tabs*.js', async route => {
+    await ready
+    await route.continue()
+  })
+  try {
+    await page.goto('docs/getting-started/', { waitUntil: 'commit' })
+    const tabs = page.locator('package-site-tabs').first()
+    const frame = tabs.locator('[data-panel]').first().locator('.code-frame')
+    await frame.waitFor({ state: 'visible' })
+    await frame.evaluate(async element => {
+      const style = getComputedStyle(element.querySelector('code') || element)
+      const fonts = await document.fonts.load(style.fontSize + ' ' + style.fontFamily)
+      if (!fonts.length) throw new Error('Missing code font')
+      await Promise.all(
+        Array.from(document.fonts)
+          .filter(face => face.status === 'loading')
+          .map(face => face.loaded)
+      )
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    })
+    await expect(tabs.locator('[data-tabs]')).toHaveAttribute('inert', '')
+    const before = await frame.boundingBox()
+    release()
+    await expect(tabs.locator('[data-tabs]')).not.toHaveAttribute('inert')
+    await page.evaluate(() => document.fonts.ready)
+
+    expect(await frame.boundingBox()).toEqual(before)
+  } finally {
+    release()
+  }
+})
