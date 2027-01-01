@@ -26,6 +26,6 @@
     "pagefind": "^1.4.0",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.1",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   }
 }
